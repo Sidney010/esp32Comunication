@@ -50,6 +50,7 @@ String buildPage() {
   String html = "<!DOCTYPE html><html><head>";
   html += "<meta charset = 'utf-8'>";
   html += "<meta name = 'viewport' content='width=device-width'>";
+  html += "<meta http-equiv='refresh' content='5'>";
   html += "<title>ESP32 Dashboard</title>";
   
   html += "<style>";

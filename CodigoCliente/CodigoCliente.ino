@@ -3,10 +3,11 @@
 // ——————————————————————————————————————————————
 #include <WiFi.h>
 #include <WebServer.h>
+#include <HTTPClient.h>  
 #include "DHT.h"
 
 //DHT
-#define DHTPIN4
+#define DHTPIN 4
 #define DHTTYPE DHT11
 
 DHT dht(DHTPIN, DHTTYPE);
@@ -16,11 +17,11 @@ const char* ssid      = "IoT-B08";
 const char* password  = "12345678";
 
 // Servidor (ESP32 #1)
-const char* serverIP = "10.107.148.144";
+const char* serverIP = "192.168.0.112";
 
 // Controle
 unsigned long lastSend = 0;
-const long interval = 5000;
+const long interval = 10000;
 
 bool wifiConnected = false;
 
@@ -70,7 +71,7 @@ bool connectWiFi () {
 void sendData(float temp, float hum) {
   HTTPClient http;
 
-  String url = "https://" + String(serverIP) +
+  String url = "http://" + String(serverIP) +
                "/update?temp=" + String(temp, 1)+
                 "&hum=" + String(hum, 1);
   Serial.println("[HTTP] Enviando:");
@@ -104,7 +105,7 @@ void sendData(float temp, float hum) {
 // ——————————————————————————————————————————————
 void setup(){
   Serial.begin(115200);
-  delay(1000);
+  delay(2000);
 
   Serial.println("\n[BOOT] Inicializando DHT Client...");
 
